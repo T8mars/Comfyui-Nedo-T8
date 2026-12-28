@@ -4,6 +4,14 @@
 
 在 ComfyUI 内直接运行 [NeDO](https://github.com/zhojyu/nedo) 布料和弹性体仿真。5 个原生节点覆盖权重加载、场景配置、仿真、逐帧预览及 NPZ / MP4 导出。独立 Windows 工作台另含训练器。
 
+## 仿真效果
+
+三个场景均使用 `weights_500000.pt` 运行。点击场景名查看工作流，点击 MP4 获取原帧率视频。
+
+| [旋转球上的五层布](example_workflows/sphere.json) · [MP4](docs/media/sphere.mp4?raw=true) | [缝合连衣裙](example_workflows/stitched-garment.json) · [MP4](docs/media/stitched-garment.mp4?raw=true) | [分层梁弯曲](example_workflows/tetrahedral-beam.json) · [MP4](docs/media/layered-beam.mp4?raw=true) |
+| :---: | :---: | :---: |
+| ![五层彩色布料落到球面上，随球旋转后重新垂落](docs/media/sphere.gif) | ![伦巴舞步中，拼接连衣裙的裙摆随身体摆动](docs/media/stitched-garment.gif) | ![不同刚度的蓝黄分层梁在重力下弯曲并回弹](docs/media/layered-beam.gif) |
+
 ## 快速开始
 
 1. 在 ComfyUI Manager 搜索 **NeDO (T8)**，核对发布者 `t8star`，安装后重启。需要 NVIDIA GPU、CUDA 版 PyTorch 和 Python 3.12。手动安装见下方。
@@ -26,10 +34,21 @@ python -m pip install -r custom_nodes/Comfyui-Nedo-T8/requirements.txt
 
 </details>
 
-## 输出与训练
+## ComfyUI 工作流
 
-- 预览节点输出标准 `IMAGE`，可接“预览图像”。轨迹写入 `ComfyUI/output/nedo/`，导出文件写入 `ComfyUI/output/nedo_exports/`。
-- [Windows 工作台](docs/Windows.md) 支持数据准备、训练和断点续训。整合包自动更新仅替换程序文件。节点在 ComfyUI 进程内独立推理，无需启动工作台。
+在 [旋转球示例](example_workflows/sphere.json) 中，将“预览帧”的 `first_frame` 从 `0` 改为 `93`，即可查看下图中第 3.1 秒的布料形态。需要视频时，打开“导出轨迹”的 `encode_video`。
+
+![ComfyUI 中加载权重和场景后运行 NeDO 仿真，结果分别接入预览帧和导出轨迹](docs/media/comfyui-sphere.png)
+
+预览节点输出标准 `IMAGE`，可接“预览图像”。轨迹写入 `ComfyUI/output/nedo/`，导出文件写入 `ComfyUI/output/nedo_exports/`。
+
+## Windows 独立整合包
+
+[工作台使用指南](docs/Windows.md) · 训练器仅在整合包中提供。ComfyUI 节点可独立推理，无需启动工作台。整合包自动更新仅替换程序文件。
+
+| 场景仿真与逐帧预览 | 训练数据检查与断点续训 |
+| :---: | :---: |
+| ![粉白色工作台中查看旋转球仿真的第 94 帧和 MP4 导出入口](docs/media/windows-workbench.png) | ![训练器中检查服装和动作缓存，设置目标步数、保存间隔及续训断点](docs/media/windows-trainer.png) |
 
 ## 来源与使用范围
 
